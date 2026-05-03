@@ -1,0 +1,27 @@
+<?php
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $token = "TOKEN_BOT_ANDA";
+    $chat_id = "ID_CHAT_ANDA";
+
+    $nama = $_POST['nama'];
+    $jawatan = $_POST['jawatan'];
+    $no_tel = $_POST['no_tel'];
+
+    // Format pesan pendaftaran kerja
+    $text = "--- Permohonan Jawatan Kosong ---\n";
+    $text .= "Nama: $nama\n";
+    $text .= "Jawatan: $jawatan\n";
+    $text .= "No. WhatsApp: $no_tel";
+
+    $url = "https://api.telegram.org/bot$token/sendMessage?chat_id=$chat_id&text=" . urlencode($text);
+    
+    // Mengirim ke Telegram
+    $result = file_get_contents($url);
+
+    if ($result) {
+        echo "Permohonan Anda telah dihantar.";
+    } else {
+        echo "Sila cuba lagi.";
+    }
+}
+?>
